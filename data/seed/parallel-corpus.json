@@ -1,0 +1,47 @@
+[
+  {
+    "id": "seed-1",
+    "niche": "Agricultural Trade",
+    "sourceLanguage": "Hindi",
+    "targetLanguage": "English",
+    "intent": "Persuasive",
+    "sourceText": "Is deal mein zabaan ki keemat sabse badi guarantee hai.",
+    "targetText": "In this deal, a person's word is the strongest guarantee."
+  },
+  {
+    "id": "seed-2",
+    "niche": "Legal-Tech",
+    "sourceLanguage": "English",
+    "targetLanguage": "Hindi",
+    "intent": "Legal",
+    "sourceText": "This clause must be executed without prejudice.",
+    "targetText": "Is pravadhan ko kanooni suraksha banaye rakhte hue lagu karna zaroori hai."
+  },
+  {
+    "id": "seed-3",
+    "niche": "Export Finance",
+    "sourceLanguage": "Hindi",
+    "targetLanguage": "English",
+    "intent": "Aggressive",
+    "sourceText": "Ab aap payment discipline dikhaiye, varna agla shipment hold karna padega.",
+    "targetText": "We now need strict payment discipline, or the next shipment will be placed on hold."
+  },
+  {
+    "id": "seed-4",
+    "niche": "Agricultural Trade",
+    "sourceLanguage": "Tamil",
+    "targetLanguage": "English",
+    "intent": "Informational",
+    "sourceText": "Vilambam illamal delivery nadakkum endru urudhi seyyungal.",
+    "targetText": "Please ensure delivery happens without delay."
+  },
+  {
+    "id": "seed-5",
+    "niche": "Legal-Tech",
+    "sourceLanguage": "Bengali",
+    "targetLanguage": "English",
+    "intent": "Persuasive",
+    "sourceText": "Ei prothisruti sudhu kotha noy, eta byaboshayik dayoutto.",
+    "targetText": "This promise is not just words; it is a business obligation."
+  }
+]

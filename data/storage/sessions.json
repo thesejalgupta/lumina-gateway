@@ -1,0 +1,224 @@
+{
+  "lastSessionAt": "2026-04-18T08:48:29.713Z",
+  "items": [
+    {
+      "id": "e1c69a0f-021c-4db6-9c58-73b39ffcfec6",
+      "createdAt": "2026-04-18T08:48:29.713Z",
+      "request": {
+        "text": "kya matalb nhi ho sakta iss baar sab kaam hojana hai jaise taise deal final",
+        "sourceLanguage": "Hindi",
+        "targetLanguage": "English",
+        "intent": "Persuasive",
+        "literacyLevel": "Executive",
+        "niche": "Export Finance"
+      },
+      "response": {
+        "literalTranslation": "Direct Hindi to English rendering: kya matalb nhi ho sakta iss baar sab kaam hojana hai jaise taise deal final",
+        "semanticTranslation": "Trust-forward adaptation from Hindi to English: kya matalb nhi ho sakta iss baar sab kaam hojana hai jaise taise deal final",
+        "semanticInsight": "No high-risk idiom detected, so the gateway prioritized intent preservation and domain clarity.",
+        "preservedSignals": [
+          "Export Finance domain",
+          "Persuasive intent"
+        ],
+        "retrievedMemory": [
+          "Export Finance glossary",
+          "Regional idiom embeddings"
+        ],
+        "cognitiveLoad": 45,
+        "simplifiedTranslation": "Trust-forward adaptation from Hindi to English: kya matalb nhi ho sakta iss baar sab kaam hojana hai jaise taise deal final This version keeps the full nuance for senior decision-makers.",
+        "efficiencyScore": 84,
+        "timeSavedMinutes": 27,
+        "moneySavedUsd": 1026,
+        "misunderstandingRisk": 38,
+        "confidence": 84,
+        "inferredIntent": "Persuasive",
+        "recommendedModel": "lumina-semantic-core",
+        "glossary": [
+          "payment discipline",
+          "credit risk",
+          "shipment hold",
+          "goodwill"
+        ]
+      }
+    },
+    {
+      "id": "35333fab-bc05-4c2b-9383-c57265dc89c0",
+      "createdAt": "2026-04-18T08:47:35.127Z",
+      "request": {
+        "text": "Is deal mein zabaan ki keemat sabse badi guarantee hai. Agar hum haath mila rahe hain, to delivery waqt par honi chahiye.",
+        "sourceLanguage": "Hindi",
+        "targetLanguage": "English",
+        "intent": "Persuasive",
+        "literacyLevel": "Operational",
+        "niche": "Agricultural Trade"
+      },
+      "response": {
+        "literalTranslation": "The price of one's tongue is the biggest guarantee in this deal. If we are shaking hands, delivery should happen on time.",
+        "semanticTranslation": "In this deal, a person's word is the strongest guarantee. If we commit here, the delivery must arrive on schedule.",
+        "semanticInsight": "The Hindi phrase \"zabaan ki keemat\" signals commercial honor and trust capital, so the semantic output preserves contractual gravity instead of translating it literally.",
+        "preservedSignals": [
+          "Agricultural Trade domain",
+          "Persuasive intent",
+          "Trust idiom",
+          "Handshake commitment",
+          "Operational deadline"
+        ],
+        "retrievedMemory": [
+          "Agricultural Trade glossary",
+          "Regional idiom embeddings",
+          "Trust and reputation phrasebook",
+          "Oral promise versus written commitment map"
+        ],
+        "cognitiveLoad": 40,
+        "simplifiedTranslation": "In this deal, a person's word is the strongest guarantee. If we commit here, the delivery must arrive on schedule.",
+        "efficiencyScore": 98,
+        "timeSavedMinutes": 39,
+        "moneySavedUsd": 1242,
+        "misunderstandingRisk": 12,
+        "confidence": 97,
+        "inferredIntent": "Persuasive",
+        "recommendedModel": "lumina-semantic-core",
+        "glossary": [
+          "delivery",
+          "trust",
+          "mandi",
+          "shipment"
+        ]
+      }
+    },
+    {
+      "id": "b4b8b636-b0d2-4b54-8326-4f06e71b6c72",
+      "createdAt": "2026-04-18T08:47:21.101Z",
+      "request": {
+        "text": "Is deal mein zabaan ki keemat sabse badi guarantee hai. Agar hum haath mila rahe hain, to delivery waqt par honi chahiye.",
+        "sourceLanguage": "Hindi",
+        "targetLanguage": "English",
+        "intent": "Persuasive",
+        "literacyLevel": "Operational",
+        "niche": "Agricultural Trade"
+      },
+      "response": {
+        "literalTranslation": "The price of one's tongue is the biggest guarantee in this deal. If we are shaking hands, delivery should happen on time.",
+        "semanticTranslation": "In this deal, a person's word is the strongest guarantee. If we commit here, the delivery must arrive on schedule.",
+        "semanticInsight": "The Hindi phrase \"zabaan ki keemat\" signals commercial honor and trust capital, so the semantic output preserves contractual gravity instead of translating it literally.",
+        "preservedSignals": [
+          "Agricultural Trade domain",
+          "Persuasive intent",
+          "Trust idiom",
+          "Handshake commitment",
+          "Operational deadline"
+        ],
+        "retrievedMemory": [
+          "Agricultural Trade glossary",
+          "Regional idiom embeddings",
+          "Trust and reputation phrasebook",
+          "Oral promise versus written commitment map"
+        ],
+        "cognitiveLoad": 40,
+        "simplifiedTranslation": "In this deal, a person's word is the strongest guarantee. If we commit here, the delivery must arrive on schedule.",
+        "efficiencyScore": 98,
+        "timeSavedMinutes": 39,
+        "moneySavedUsd": 1242,
+        "misunderstandingRisk": 12,
+        "confidence": 97,
+        "inferredIntent": "Persuasive",
+        "recommendedModel": "lumina-semantic-core",
+        "glossary": [
+          "delivery",
+          "trust",
+          "mandi",
+          "shipment"
+        ]
+      }
+    },
+    {
+      "id": "1b5808b6-5819-407a-8b15-9f561f31d8bf",
+      "createdAt": "2026-04-18T08:47:21.078Z",
+      "request": {
+        "text": "Is deal mein zabaan ki keemat sabse badi guarantee hai. Agar hum haath mila rahe hain, to delivery waqt par honi chahiye.",
+        "sourceLanguage": "Hindi",
+        "targetLanguage": "English",
+        "intent": "Persuasive",
+        "literacyLevel": "Operational",
+        "niche": "Agricultural Trade"
+      },
+      "response": {
+        "literalTranslation": "The price of one's tongue is the biggest guarantee in this deal. If we are shaking hands, delivery should happen on time.",
+        "semanticTranslation": "In this deal, a person's word is the strongest guarantee. If we commit here, the delivery must arrive on schedule.",
+        "semanticInsight": "The Hindi phrase \"zabaan ki keemat\" signals commercial honor and trust capital, so the semantic output preserves contractual gravity instead of translating it literally.",
+        "preservedSignals": [
+          "Agricultural Trade domain",
+          "Persuasive intent",
+          "Trust idiom",
+          "Handshake commitment",
+          "Operational deadline"
+        ],
+        "retrievedMemory": [
+          "Agricultural Trade glossary",
+          "Regional idiom embeddings",
+          "Trust and reputation phrasebook",
+          "Oral promise versus written commitment map"
+        ],
+        "cognitiveLoad": 40,
+        "simplifiedTranslation": "In this deal, a person's word is the strongest guarantee. If we commit here, the delivery must arrive on schedule.",
+        "efficiencyScore": 98,
+        "timeSavedMinutes": 39,
+        "moneySavedUsd": 1242,
+        "misunderstandingRisk": 12,
+        "confidence": 97,
+        "inferredIntent": "Persuasive",
+        "recommendedModel": "lumina-semantic-core",
+        "glossary": [
+          "delivery",
+          "trust",
+          "mandi",
+          "shipment"
+        ]
+      }
+    },
+    {
+      "id": "8017f496-bbd6-4912-ba2b-4b39dcd00f4f",
+      "createdAt": "2026-04-18T08:44:13.210Z",
+      "request": {
+        "text": "Is deal mein zabaan ki keemat sabse badi guarantee hai.",
+        "niche": "Agricultural Trade",
+        "sourceLanguage": "Hindi",
+        "intent": "Persuasive",
+        "targetLanguage": "English",
+        "literacyLevel": "Operational"
+      },
+      "response": {
+        "literalTranslation": "The price of one's tongue is the biggest guarantee in this deal. If we are shaking hands, delivery should happen on time.",
+        "semanticTranslation": "In this deal, a person's word is the strongest guarantee. If we commit here, the delivery must arrive on schedule.",
+        "semanticInsight": "The Hindi phrase \"zabaan ki keemat\" signals commercial honor and trust capital, so the semantic output preserves contractual gravity instead of translating it literally.",
+        "preservedSignals": [
+          "Agricultural Trade domain",
+          "Persuasive intent",
+          "Trust idiom",
+          "Handshake commitment"
+        ],
+        "retrievedMemory": [
+          "Agricultural Trade glossary",
+          "Regional idiom embeddings",
+          "Trust and reputation phrasebook",
+          "Oral promise versus written commitment map"
+        ],
+        "cognitiveLoad": 40,
+        "simplifiedTranslation": "In this deal, a person's word is the strongest guarantee. If we commit here, the delivery must arrive on schedule.",
+        "efficiencyScore": 98,
+        "timeSavedMinutes": 35,
+        "moneySavedUsd": 1170,
+        "misunderstandingRisk": 18,
+        "confidence": 96,
+        "inferredIntent": "Persuasive",
+        "recommendedModel": "lumina-semantic-core",
+        "glossary": [
+          "delivery",
+          "trust",
+          "mandi",
+          "shipment"
+        ]
+      }
+    }
+  ]
+}
