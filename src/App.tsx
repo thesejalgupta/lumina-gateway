@@ -3,10 +3,12 @@ import {
   startTransition,
   useDeferredValue,
   useEffect,
+  useRef,
   useState,
 } from 'react'
 import { api } from './lib/api'
 import type {
+  CopilotTurn,
   DatasetStatus,
   FeedbackStore,
   FeedbackVote,
@@ -89,6 +91,19 @@ const emptySessionStore: SessionStore = {
   items: [],
 }
 
+const initialCopilotTurn: CopilotTurn = {
+  id: 'copilot-welcome',
+  role: 'assistant',
+  createdAt: new Date().toISOString(),
+  content:
+    'I can act as a grounded multilingual copilot. Ask me to translate, soften, simplify, explain legal risk, or justify phrasing with retrieved bilingual examples.',
+  suggestions: [
+    'Translate this with cultural nuance',
+    'Show similar examples from the corpus',
+    'Rewrite this for accessible readers',
+  ],
+}
+
 function App() {
   const [sourceText, setSourceText] = useState(sampleInputs[0].text)
   const [sourceLanguage, setSourceLanguage] = useState<Language>(
@@ -118,7 +133,15 @@ function App() {
   const [submittingFeedback, setSubmittingFeedback] = useState(false)
   const [testingLlm, setTestingLlm] = useState(false)
   const [llmTestStatus, setLlmTestStatus] = useState<LlmTestStatus | null>(null)
+  const [chatInput, setChatInput] = useState(
+    'Translate this with cultural nuance',
+  )
+  const [copilotTurns, setCopilotTurns] =
+    useState<CopilotTurn[]>([initialCopilotTurn])
+  const [isCopilotOpen, setIsCopilotOpen] = useState(false)
+  const [sendingCopilot, setSendingCopilot] = useState(false)
   const [error, setError] = useState('')
+  const copilotThreadRef = useRef<HTMLDivElement | null>(null)
 
   const deferredText = useDeferredValue(sourceText)
   const previewSignals = extractSignals(deferredText, niche, intent)
@@ -169,6 +192,21 @@ function App() {
 
     return () => window.clearTimeout(timer)
   }, [bootstrap])
+
+  useEffect(() => {
+    if (!isCopilotOpen) {
+      return
+    }
+
+    const frame = window.requestAnimationFrame(() => {
+      const node = copilotThreadRef.current
+      if (node) {
+        node.scrollTop = node.scrollHeight
+      }
+    })
+
+    return () => window.cancelAnimationFrame(frame)
+  }, [copilotTurns, isCopilotOpen, sendingCopilot])
 
   async function runAnalysis(override?: SessionRequest) {
     const payload: SessionRequest =
@@ -248,9 +286,56 @@ function App() {
     }
   }
 
+  async function sendCopilotMessage(messageOverride?: string) {
+    const content = String(messageOverride ?? chatInput).trim()
+    if (!content) {
+      return
+    }
+
+    const userTurn: CopilotTurn = {
+      id: crypto.randomUUID(),
+      role: 'user',
+      content,
+      createdAt: new Date().toISOString(),
+    }
+
+    try {
+      setIsCopilotOpen(true)
+      setSendingCopilot(true)
+      setError('')
+      setCopilotTurns((current) => [...current, userTurn])
+      setChatInput('')
+      const response = await api.sendCopilotMessage({
+        message: content,
+        text: sourceText,
+        sourceLanguage,
+        targetLanguage,
+        intent,
+        literacyLevel,
+        niche,
+      })
+      setCopilotTurns((current) => [...current, response.reply])
+    } catch (caughtError) {
+      const message = getErrorMessage(caughtError)
+      setError(message)
+      setCopilotTurns((current) => [
+        ...current,
+        {
+          id: crypto.randomUUID(),
+          role: 'assistant',
+          content: `I couldn't respond because of a backend problem: ${message}`,
+          createdAt: new Date().toISOString(),
+        },
+      ])
+    } finally {
+      setSendingCopilot(false)
+    }
+  }
+
   function loadSample(index: number) {
     const sample = sampleInputs[index]
     setSourceText(sample.text)
+    setChatInput('Translate this with cultural nuance')
     setSourceLanguage(sample.sourceLanguage)
     setTargetLanguage(sample.targetLanguage)
     setIntent(sample.intent)
@@ -877,6 +962,184 @@ function App() {
           </article>
         </section>
       </main>
+
+      <button
+        className="copilot-fab"
+        type="button"
+        onClick={() => setIsCopilotOpen(true)}
+        aria-label="Open Lumina copilot"
+      >
+        <span className="copilot-fab-mark">AI</span>
+        <span className="copilot-fab-label">Copilot</span>
+      </button>
+
+      {isCopilotOpen ? (
+        <div
+          className="copilot-overlay"
+          role="presentation"
+          onClick={() => setIsCopilotOpen(false)}
+        >
+          <section
+            className="copilot-window"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Lumina copilot"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <header className="copilot-window-header">
+              <button
+                className="copilot-close"
+                type="button"
+                onClick={() => setIsCopilotOpen(false)}
+                aria-label="Close copilot"
+              >
+                x
+              </button>
+              <div className="copilot-window-title">
+                <strong>Lumina copilot</strong>
+                <span>Grounded multilingual guidance</span>
+              </div>
+              <div className="copilot-window-status">
+                <span className="status-pill">
+                  {health?.storage?.counts?.dataset_records ?? 0} retrieval rows
+                </span>
+              </div>
+            </header>
+
+            <div className="copilot-context-bar">
+              <span>{sourceLanguage} to {targetLanguage}</span>
+              <span>{niche}</span>
+              <span>{intent}</span>
+            </div>
+
+            <div className="copilot-source-preview">
+              <label>Current source text</label>
+              <p>{truncateText(sourceText, 180)}</p>
+            </div>
+
+            {error ? <div className="copilot-inline-error">{error}</div> : null}
+
+            <div
+              ref={copilotThreadRef}
+              className="copilot-thread copilot-thread-window"
+            >
+              {copilotTurns.map((turn) => (
+                <article
+                  key={turn.id}
+                  className={turn.role === 'assistant' ? 'chat-bubble assistant' : 'chat-bubble user'}
+                >
+                  <div className="chat-meta">
+                    <span>{turn.role === 'assistant' ? 'Lumina copilot' : 'You'}</span>
+                    <strong>{formatDate(turn.createdAt)}</strong>
+                  </div>
+                  <p>{turn.content}</p>
+
+                  {turn.grounding ? (
+                    <div className="chat-grounding">
+                      <div className="mini-metric">
+                        <label>Intent</label>
+                        <strong>{turn.grounding.inferredIntent}</strong>
+                      </div>
+                      <div className="mini-metric">
+                        <label>Confidence</label>
+                        <strong>{turn.grounding.confidence}%</strong>
+                      </div>
+                      <div className="mini-metric">
+                        <label>Risk</label>
+                        <strong>{turn.grounding.misunderstandingRisk}%</strong>
+                      </div>
+                      <div className="mini-metric">
+                        <label>Router</label>
+                        <strong>{turn.grounding.recommendedModel}</strong>
+                      </div>
+                    </div>
+                  ) : null}
+
+                  {turn.citations?.length ? (
+                    <div className="chat-citations">
+                      <div className="card-tag">Grounded by local retrieval</div>
+                      <ul>
+                        {turn.citations.map((citation) => (
+                          <li key={`${turn.id}-${citation.id}`}>
+                            {Math.round((citation.score ?? 0) * 100)}% match - {citation.sourceText} {'->'}{' '}
+                            {citation.targetText}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ) : null}
+
+                  {turn.suggestions?.length ? (
+                    <div className="copilot-suggestions">
+                      {turn.suggestions.map((suggestion) => (
+                        <button
+                          key={`${turn.id}-${suggestion}`}
+                          className="ghost-chip"
+                          type="button"
+                          onClick={() => {
+                            setChatInput(suggestion)
+                            void sendCopilotMessage(suggestion)
+                          }}
+                          disabled={sendingCopilot}
+                        >
+                          {suggestion}
+                        </button>
+                      ))}
+                    </div>
+                  ) : null}
+                </article>
+              ))}
+            </div>
+
+            <div className="copilot-prompt-strip">
+              {[
+                'Translate this with stronger dignity preservation',
+                'Make this safer for legal review',
+                'Explain the hidden negotiation pressure',
+                'Show bilingual examples closest to this message',
+              ].map((prompt) => (
+                <button
+                  key={prompt}
+                  className="ghost-chip"
+                  type="button"
+                  onClick={() => setChatInput(prompt)}
+                >
+                  {prompt}
+                </button>
+              ))}
+            </div>
+
+            <div className="copilot-composer">
+              <label className="copilot-composer-field">
+                <span>Instruction for the current source text</span>
+                <textarea
+                  value={chatInput}
+                  onChange={(event) => setChatInput(event.target.value)}
+                  rows={3}
+                  placeholder="Ask for a softer translation, legal-safe rewrite, explanation, or retrieved examples..."
+                />
+              </label>
+              <div className="copilot-composer-actions">
+                <button
+                  className="secondary-button"
+                  type="button"
+                  onClick={() => setChatInput('Translate this with cultural nuance')}
+                >
+                  Seed prompt
+                </button>
+                <button
+                  className="primary-button"
+                  type="button"
+                  onClick={() => void sendCopilotMessage()}
+                  disabled={sendingCopilot}
+                >
+                  {sendingCopilot ? 'Thinking...' : 'Send message'}
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      ) : null}
     </div>
   )
 }
@@ -981,6 +1244,15 @@ function formatDate(value: string | null | undefined) {
     dateStyle: 'medium',
     timeStyle: 'short',
   })
+}
+
+function truncateText(value: string, maxLength: number) {
+  const normalized = value.trim()
+  if (normalized.length <= maxLength) {
+    return normalized
+  }
+
+  return `${normalized.slice(0, maxLength - 3)}...`
 }
 
 function getErrorMessage(error: unknown) {

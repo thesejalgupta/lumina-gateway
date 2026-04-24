@@ -5,8 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "node tools/dev-runner.mjs",
-    "dev:client": "vite",
-    "dev:server": "node --watch server/index.mjs",
+    "dev:client": "vite --configLoader native",
+    "dev:server": "node server/index.mjs",
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
