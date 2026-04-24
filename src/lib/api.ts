@@ -1,4 +1,6 @@
 import type {
+  CopilotRequest,
+  CopilotResponse,
   DatasetStatus,
   FeedbackStore,
   HealthStatus,
@@ -76,6 +78,11 @@ export const api = {
   testLlmConnection: () =>
     request<LlmTestStatus>('/api/llm/test', {
       method: 'POST',
+    }),
+  sendCopilotMessage: (payload: CopilotRequest) =>
+    request<CopilotResponse>('/api/chat/copilot', {
+      method: 'POST',
+      body: JSON.stringify(payload),
     }),
 }
 

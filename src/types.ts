@@ -117,3 +117,33 @@ export type LlmTestStatus = {
   model: string
   detail: string
 }
+
+export type CopilotCitation = SessionResult['similarExamples'][number]
+
+export type CopilotRequest = SessionRequest & {
+  message: string
+}
+
+export type CopilotTurn = {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+  createdAt: string
+  citations?: CopilotCitation[]
+  suggestions?: string[]
+  grounding?: {
+    inferredIntent: Intent
+    confidence: number
+    misunderstandingRisk: number
+    recommendedModel: string
+    semanticTranslation: string
+    simplifiedTranslation: string
+    semanticInsight: string
+    preservedSignals: string[]
+    retrievedMemory: string[]
+  }
+}
+
+export type CopilotResponse = {
+  reply: CopilotTurn
+}

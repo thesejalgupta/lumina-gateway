@@ -4,6 +4,7 @@ import path from 'node:path'
 import { existsSync } from 'node:fs'
 import { analyzeSession, inferIntent, simplifyText } from './lib/semantic-engine.mjs'
 import { ingestSeedDataset, getDatasetStatus } from './lib/dataset-service.mjs'
+import { generateCopilotReply } from './lib/copilot-service.mjs'
 import {
   findSimilarExamples,
   getDatabaseStats,
@@ -124,6 +125,21 @@ const server = createServer(async (request, response) => {
         sessionId: sessionRecord.id,
         createdAt: sessionRecord.createdAt,
         ...analysis,
+      })
+    }
+
+    if (url.pathname === '/api/chat/copilot' && request.method === 'POST') {
+      const body = await readJson(request)
+      return sendJson(response, 200, {
+        reply: await generateCopilotReply({
+          message: body.message,
+          text: body.text,
+          sourceLanguage: body.sourceLanguage,
+          targetLanguage: body.targetLanguage,
+          intent: body.intent,
+          literacyLevel: body.literacyLevel,
+          niche: body.niche,
+        }),
       })
     }
 
